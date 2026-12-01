@@ -2,27 +2,26 @@
 package main
 
 import (
+	"aoc2026/internal/input"
 	"fmt"
 	"maps"
-	"os"
 	"slices"
 	"sort"
 	"strconv"
-	"strings"
 )
 
 func main() {
-	// Read the file into a string array
-	bytes, _ := os.ReadFile("day1/input.txt")
-	ids := strings.Split(string(bytes), "\n")
+	ids := input.AsLinesArray("day1/input.txt")
 
 	// Build map of occurances key'd by ID
 	occurMap := make(map[int]int, len(ids))
 	for _, id := range ids {
-		if id != "" {
-			idInt, _ := strconv.Atoi(id)
-			occurMap[idInt]++
+		idInt, err := strconv.Atoi(id)
+		if err != nil {
+			continue
 		}
+
+		occurMap[idInt]++
 	}
 
 	// Flat slice of all the unique keys
