@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"maps"
 	"os"
-	"path"
 	"slices"
 	"sort"
 	"strconv"
@@ -14,22 +13,15 @@ import (
 
 func main() {
 	// Read the file into a string array
-	cwd, _ := os.Getwd()
-	bytes, err := os.ReadFile(path.Join(cwd, "day1/input.txt"))
-	if err != nil {
-		panic("💥 bugger: can't read input.txt")
-	}
-	input := string(bytes)
-	ids := strings.Split(input, "\n")
-	fmt.Printf("Input contains: %d IDs\n", len(ids))
-
-	// Holds ID -> occurance count map
-	occurMap := make(map[string]int, len(ids))
+	bytes, _ := os.ReadFile("day1/input.txt")
+	ids := strings.Split(string(bytes), "\n")
 
 	// Build map of occurances key'd by ID
+	occurMap := make(map[int]int, len(ids))
 	for _, id := range ids {
 		if id != "" {
-			occurMap[id]++
+			idInt, _ := strconv.Atoi(id)
+			occurMap[idInt]++
 		}
 	}
 
@@ -41,27 +33,8 @@ func main() {
 		return occurMap[keys[i]] > occurMap[keys[j]]
 	})
 
-	// Answer 1 is top 3, most frequent IDs multiplied togther
-	fmt.Println("\n🟢 Answer part 1:")
-	answerMost := 1
-	for i := range 3 {
-		fmt.Printf("%s => %d\n", keys[i], occurMap[keys[i]])
-		idint, _ := strconv.Atoi(keys[i])
-		answerMost = answerMost * idint
-	}
-	fmt.Printf("Most freq #3 answer: %d\n", answerMost)
-
-	// Answer 2 is bottom 3, least frequent IDs multiplied togther
-	sort.SliceStable(keys, func(i, j int) bool {
-		return occurMap[keys[i]] < occurMap[keys[j]]
-	})
-
-	fmt.Println("\n🟢 Answer part 2:")
-	answerLeast := 1
-	for i := range 3 {
-		fmt.Printf("%s => %d\n", keys[i], occurMap[keys[i]])
-		idint, _ := strconv.Atoi(keys[i])
-		answerLeast = answerLeast * idint
-	}
-	fmt.Printf("Least freq #3 answer: %d\n", answerLeast)
+	// Answer 1 is first three, answer 2 is the last three
+	fmt.Printf("🟢 Answer part 1: %d\n", keys[0]*keys[1]*keys[2])
+	kl := len(keys)
+	fmt.Printf("🟢 Answer part 2: %d\n", keys[kl-1]*keys[kl-2]*keys[kl-3])
 }
