@@ -1,0 +1,22 @@
+{
+  "chat.disableAIFeatures": true,
+  "go.lintTool": "golangci-lint-v2",
+  "go.lintOnSave": "workspace",
+  "go.alternateTools": {
+    "golangci-lint-v2": "${workspaceFolder}/.dev/bin/golangci-lint",
+    "customFormatter": "${workspaceFolder}/.dev/bin/golangci-lint"
+  },
+  "go.lintFlags": [
+    "--config=${workspaceFolder}/.dev/golangci.yaml"
+  ],
+  "go.formatTool": "custom",
+  "go.formatFlags": [
+    "fmt",
+    "--config=${workspaceFolder}/.dev/golangci.yaml",
+    "--stdin"
+  ],
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true
+  }
+}

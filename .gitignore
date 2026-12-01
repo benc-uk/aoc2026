@@ -1,0 +1,4 @@
+bin/
+local/
+tmp/
+.dev/bin/

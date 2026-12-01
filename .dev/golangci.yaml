@@ -1,0 +1,14 @@
+version: "2"
+
+linters:
+  enable:
+    - revive
+  settings:
+    revive:
+      # Keeps revive's default rules active (which catch snake_case naming)
+      enable-default-rules: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
