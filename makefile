@@ -1,4 +1,4 @@
-.PHONY: help day1 clean fmt install-tools lint fix
+.PHONY: help day1 day2 clean fmt install-tools lint fix
 .DEFAULT_GOAL := help
 GOLANGCI_LINT := .dev/bin/golangci-lint
 
@@ -10,6 +10,9 @@ help: ## 💬 This help message
 
 day1: ## 📅 Day 1 - Run
 	@go run aoc2026/day1
+
+day2: ## 📅 Day 2 - Run
+	@go run aoc2026/day2
 
 clean: ## 🧹 Clean up
 	@echo "Cleaning up"
